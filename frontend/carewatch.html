@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CareWatch</title>
+<meta name="claude:search" content="A demo health assistant with sign in, an adaptive health interview, vitals tracking across visits, medicine reminders, sample doctors and a mock medicine order. Teal and blue home screen with dark mode.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef8f7;--card:#fff;--ink:#12303a;--mut:#52707a;--line:#cfe4e3;--a:#0f766e;--b:#2563eb;--red:#d7263d;color-scheme:light;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+:root.dark{--bg:#0a1628;--card:#10213d;--ink:#e6f4f6;--mut:#9bb6c6;--line:#24416a;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Nunito Sans',sans-serif}
+h1,h2,h3{font-family:'Baloo 2',sans-serif;margin:0 0 8px;line-height:1.25}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+button{cursor:pointer;font-weight:700}.go{background:var(--a);border-color:var(--a);color:#fff}.sos{background:var(--red);border-color:var(--red);color:#fff;text-decoration:none;padding:9px 12px;border-radius:10px;font-weight:700}
+input,select,textarea{width:100%;margin:4px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.mid{max-width:420px;margin:6vh auto;position:relative;z-index:1}.pad{padding:12px}
+.float{position:fixed;font-size:42px;animation:f 6s ease-in-out infinite alternate;pointer-events:none}@keyframes f{to{transform:translateY(-22px) rotate(8deg)}}
+@media(prefers-reduced-motion:reduce){.float{animation:none}}
+.quote{text-align:center;color:var(--mut);position:relative;z-index:1}
+.app{display:flex;gap:14px;max-width:1100px;margin:auto;padding:12px}nav{width:190px;flex:none}nav button{display:block;width:100%;text-align:left;margin-bottom:6px}nav .on{background:var(--a);color:#fff}
+main{flex:1;min-width:0}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.hero{background:linear-gradient(110deg,#0f766e,#2563eb);color:#fff;border-radius:16px;padding:22px;margin-bottom:14px}
+.tile{text-align:left;min-height:100px;font-size:17px}small{color:var(--mut)}.big{font:700 52px 'Baloo 2';color:var(--a)}
+svg{width:100%;height:120px}
+button{transition:transform .2s,box-shadow .2s}button:hover:enabled{transform:translateY(-3px);box-shadow:0 8px 18px #0f766e44}button:active:enabled{transform:scale(.96)}
+.tile{min-height:130px;color:#fff;border:0;font-size:19px;background:#0f766e}.tile:nth-child(2){background:#c2410c}.tile:nth-child(3){background:#2563eb}.tile:nth-child(4){background:#7c3aed}.tile:nth-child(5){background:#be185d}.tile:nth-child(6){background:#b91c1c}
+.tile i{display:block;font-style:normal;font-size:40px;animation:f 2s ease-in-out infinite alternate}
+.enter .card,.enter .hero,.enter .tile{animation:in .5s both}.enter .tile:nth-child(even){animation-delay:.12s}@keyframes in{from{opacity:0;transform:translateY(24px) scale(.95)}}
+.hero{background-size:200% 100%;animation:shine 6s ease-in-out infinite alternate}@keyframes shine{to{background-position:100% 0}}
+.stat{margin:0}.stat b{display:block;font:700 30px 'Baloo 2';color:var(--a)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:700px){.app{display:block}nav{width:auto;display:flex;overflow-x:auto;gap:6px;margin-bottom:10px}nav button{white-space:nowrap;width:auto}}
+</style><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&display=swap" rel="stylesheet"><style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#0f172a;--mut:#64748b;--line:#e5e7eb;--a:#2563eb;--navy:#0b1b4a;--pill:#0b0b14;--g1:#93c5fd59;--g2:#fde08a59}
+:root.dark{--bg:#090b10;--card:#10213d;--ink:#fff;--mut:#94a3b8;--line:#1d3557;--a:#22d3ee;--navy:#fff;--pill:#1d3557;--g1:#22d3ee29;--g2:#be182d38}
+body,h1,h2,h3,.big,.stat b{font-family:'Inter Tight',system-ui,sans-serif}h1,h2,h3{font-weight:800;letter-spacing:-.03em;color:var(--navy)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 400px at 15% 10%,var(--g1),transparent 60%),radial-gradient(520px 420px at 90% 80%,var(--g2),transparent 60%);animation:drift 14s ease-in-out infinite alternate}@keyframes drift{to{transform:translate(-30px,20px) scale(1.08)}}
+.card{border-radius:28px;box-shadow:0 10px 30px -18px #0f172a40;transition:.3s}.card:hover{transform:scale(1.015);border-color:#93a8d8}
+button,.sos{border-radius:999px}.go{background:var(--pill);border-color:var(--pill)}input,select,textarea{border-radius:14px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:10px;justify-content:flex-end;align-items:center;flex-wrap:wrap;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line)}.top strong{margin-right:auto;font-size:20px}
+.app{max-width:none;padding:0;gap:0}nav{width:250px;padding:24px;background:var(--card);border-right:1px solid var(--line);min-height:100vh}
+.av{width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,#0b1b4a,#2563eb);display:grid;place-items:center;font-size:44px;margin:0 auto 8px}.who{text-align:center;margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:12px}
+nav button{border:0;border-radius:12px;background:none;color:var(--mut)}nav button:hover{transform:translateX(4px)!important}nav .on{background:none;color:var(--ink);font-weight:800}
+main{padding:14px 18px}.navpill{display:table;margin:0 auto 14px;background:var(--pill);color:#fff;border-radius:999px;padding:10px 22px;font-weight:700;box-shadow:0 12px 30px -10px #0008}
+.hero{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:28px;animation:none}
+.tile,.tile:nth-child(n),.stat{color:#0b1b4a;border:0;border-radius:28px;background:#d3e2fb radial-gradient(#0f172a1c 1px,transparent 1px);background-size:16px 16px}
+.tile:nth-child(2),.stat:nth-child(2){background-color:#fdeebd}.tile:nth-child(3),.stat:nth-child(3){background-color:#e5dcfb}.tile:nth-child(4),.stat:nth-child(4){background-color:#d6f0e1}.tile:nth-child(5){background-color:#fbd9dc}.tile:nth-child(6){background-color:#cfeff5}.stat b{color:#0b1b4a}
+.fab{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:6;width:58px;height:58px;padding:0;background:var(--pill);font-size:26px}
+@media(max-width:700px){nav{width:auto;min-height:0;padding:8px;margin:0}.av{display:none}}
+:root:not(.dark){--bg:#f8f9fb;--a:#0b57d0;--pill:#0b57d0}
+.app{display:block}nav{width:auto;min-height:0;display:flex;gap:6px;overflow-x:auto;align-items:center;padding:8px 16px;border:0;border-bottom:1px solid var(--line)}nav button{display:block;width:auto;white-space:nowrap;margin:0}nav .on{border-bottom:3px solid var(--a)}.av,.navpill{display:none}.who{display:flex;gap:8px;white-space:nowrap;align-items:center;margin:0 12px 0 0;border:0;padding:0}
+main{max-width:1100px;margin:auto;padding:18px 18px 30px}
+.hero{background:none;border:0;padding:20px 0 30px}.hero h1{font-size:clamp(34px,6vw,64px);color:var(--ink);line-height:1.08;max-width:14em}.hero em{font-family:Georgia,serif;font-weight:400;background:linear-gradient(transparent 68%,#fde08a99 68%)}
+.tile,.tile:nth-child(n){min-height:190px;font-size:28px;text-align:left;padding:24px}.stat b{font-size:46px}
+.pad{padding-top:64px}@media(max-width:760px){.top{padding-top:64px}}
+#eyes{position:fixed;top:calc(6px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:20;background:#0b0b0e;color:#fff;border-radius:28px;padding:8px 14px;width:230px;max-width:92vw;box-shadow:0 14px 34px -10px #0009;transition:width .3s}#eyes.open{width:360px}
+#eyes>button{display:flex;gap:6px;align-items:center;background:none;border:0;color:#fff;padding:0;width:100%;box-shadow:none;transform:none}.eye{width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center}.eye i{width:11px;height:11px;border-radius:50%;background:#000}#eyes b{margin-left:8px}
+#panel{display:none;padding-top:10px}.open #panel{display:block}#panel p{margin:0 0 8px;color:#cbd5e1}#panel button{margin:0 6px 6px 0;background:#fff;color:#0b0b0e;border:0;padding:7px 12px}
+#ring{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px;border:2px solid var(--a);border-radius:50%;pointer-events:none;z-index:99;transition:transform .08s linear;display:none}
+@media(min-width:701px){.app{display:flex;align-items:stretch}.app nav{display:flex;flex-direction:column;align-items:stretch;flex:none;width:230px;padding:20px 16px;gap:6px;overflow:visible;border:0;border-right:1px solid var(--line)}.app nav button{width:100%;text-align:left}.app nav .on{border:0;background:var(--a);color:#fff}.app nav .who{flex-direction:column;align-items:stretch;margin:0 0 14px}.app main{flex:1;min-width:0}}
+</style></head><body><div id="root"></div>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const fresh=()=>({user:null,info:null,visits:[],meds:[],files:[],chat:[],feel:[],dark:false});
+let S=fresh();
+let page=S.info?'home':S.user?'info':'login',q=0,msg='';
+const save=()=>{};
+const go=p=>{page=p;msg='';render();scrollTo(0,0)};
+const looks={profile:['👤📄🩺💊','Keep your records in one place.'],login:['🩺🧸💊❤️','Health is the first wealth.'],info:['🍎🐻🥦💧','Small steps every day add up.'],why:['🌱🐰🚶😊','Listening to your body is self-care.'],home:['❤️🧸🌞🥗','Drink water, move a little, rest well.'],chat:['🩺🐼💬🧠','No question about your health is silly.'],doctor:['👩‍⚕️🐨📞🌿','Asking for help is a strong choice.'],files:['📄🦊🗂️✨','Keep your records, help your doctor.'],health:['📈🐯💪🍉','Progress matters more than perfection.'],meds:['💊🐸⏰🌙','Take medicines as your doctor advised.'],order:['🛒🐥📦💚','Never self-medicate.']};
+function login(){S.user=$('id').value.trim();const n=$('nm').value.trim();if(!n||!/^(\S+@\S+\.\S+|\+?\d{10,13})$/.test(S.user)){msg='Enter your name and a valid email or phone number.';S.user=null;return render()}S.name=n;save();go(S.info?'home':'info')}
+function auth(up){const id=$('id').value,n=$('nm').value;msg=up?'New here: fill both boxes, then press Sign up.':'Welcome back: fill both boxes, then press Sign in.';render();$('id').value=id;$('nm').value=n;$('sub').textContent=up?'Sign up':'Sign in'}
+function saveInfo(){const a=+$('age').value;if(!(a>0&&a<121)){msg='Enter an age from 1 to 120.';return render()}S.info={age:a,sex:$('sex').value,h:+$('h').value,w:+$('w').value};save();go('why')}
+function why(){S.why=$('why').value;S.issue=$('issue').value;S.rx=$('rx').value;addFiles($('up'));save();go('home')}
+function addFiles(el){for(const f of el.files)S.files.push({n:f.name,d:new Date().toLocaleString()});save()}
+const Q=[['What is your main concern today?',['Sugar or diabetes','Blood pressure','Fever or cold','Something else']],['Right now, do you have chest pain, trouble breathing, fainting or confusion?',['No','Yes']],['How long has this been going on?',['A few days','Weeks','Months or more']],null,['Is it getting better or worse?',['Better','Same','Worse']],['Are you taking any medicine for it?',['Yes, as prescribed','Sometimes I miss it','No']]];
+const extra={'Sugar or diabetes':['Are you unusually thirsty, urinating often or losing weight?',['No','Yes']],'Blood pressure':['Do you get headaches, dizziness or blurred vision?',['No','Yes']],'Fever or cold':['Is your fever above 102°F or lasting over 3 days?',['No','Yes']],'Something else':['Does it disturb your sleep or daily work?',['No','Yes']]};
+const cur=()=>q==3?extra[S.chat[0]]:Q[q];
+function ans(i){S.chat[q]=cur()[1][i];q=q==1&&i==1?9:q+1;save();render()}
+function chat(){let h=S.chat.slice(0,q<9?q:2).map((a,i)=>`<p><small>${(i==3?extra[S.chat[0]]:Q[i])[0]}</small><br><b>${a}</b></p>`).join('');
+if(q==9)h+=`<h3 style="color:var(--red)">Get medical help now.</h3><p>Call 108 or go to the nearest hospital. Do not wait for this app.</p><a class="sos" href="tel:108">Call 108</a>`;
+else if(q<6)h+=`<h3>${cur()[0]}</h3><div class="row">${cur()[1].map((o,i)=>`<button onclick="ans(${i})">${o}</button>`).join('')}</div>`;
+else{const soon=S.chat[3]=='Yes'||S.chat[4]=='Worse';h+=`<h3>${soon?'Please see a doctor in the next day or two.':'Keep watching, and book a check-up if it continues.'}</h3><p>This is guidance, not a diagnosis.</p><button class="go" onclick="go('doctor')">See doctors</button>`}
+return h+` <button onclick="q=0;S.chat=[];render()">Start again</button>`}
+let sample=null,busy=false,alarm='';
+
+function aiChat(){const h=(S.ai||[]).map(m=>`<p style="white-space:pre-wrap"><b>${m.role=='user'?'You':'CareWatch'}:</b> ${esc(m.content)}</p>`).join('');
+return `<p><small>Connected to the CareWatch backend. Rule-based educational health assistant. Use fictional details. It does not diagnose or rule out emergencies.</small></p>${h||'<p>What is troubling you today?</p>'}${alarm}${busy?'<p>Thinking…</p>':''}<textarea id="say" rows="2" aria-label="Your answer"></textarea><button class="go" onclick="send()" ${busy?'disabled':''}>Send</button> <button onclick="S.ai=[];S.chat=[];alarm='';save();render()" ${busy?'disabled':''}>Start again</button> <button onclick="go('doctor')">See doctors</button>`}
+async function send(){const t=$('say').value.trim();if(!t||busy)return;
+const c=t.toLowerCase().replace(/\b(no|not having|without)\s+(any\s+)?(chest pain|breathing (trouble|problem)|trouble breathing|fainting|confusion|bleeding|seizures?)/g,'');
+if(/suicid|kill myself|end my life|want to die|hurt myself/.test(c))alarm='<p style="color:var(--red)"><b>You deserve help right now. Call Tele-MANAS on 14416 or emergency 108, and stay with someone you trust.</b></p>';
+else if(/chest pain|can.?t breathe|trouble breathing|breathless|faint|unconscious|confus|seizure|heavy bleeding/.test(c))alarm='<p style="color:var(--red)"><b>This may be an emergency. Call 108 or go to the nearest hospital now.</b></p>';
+S.ai=S.ai||[];S.ai.push({role:'user',content:t});S.chat=S.ai.filter(m=>m.role=='user').map(m=>m.content);busy=true;render();
+
+try{const r=await api('/ai-consultation','POST',{message:t});S.ai.push({role:'assistant',content:r.response+'\n\n'+(r.disclaimer||'Educational guidance only. Not a diagnosis.')})}
+catch(e){S.ai.pop();msg='The AI could not reply. Try again in a moment. If you feel very unwell, call 108.'}
+busy=false;save();if(page=='chat')render()}
+function addVisit(){const s=+$('s').value,p=+$('p').value,d=+$('d').value;if(!(s>=20&&s<=700&&p>=60&&p<=260&&d>=30&&d<=160&&p>d)){msg='Check the values: sugar 20–700, upper BP 60–260, lower BP 30–160.';return render()}S.visits.push({s,p,d,t:new Date().toLocaleDateString()});save();msg='';render()}
+function health(){const v=S.visits.at(-1);let out='<p>Add a reading to see your history.</p>';if(v){
+const danger=v.s<70||v.s>=300||v.p>=180||v.d>=120;let sc=100-(v.s>=126?30:v.s>=100?12:v.s<70?35:0)-(v.p>=140||v.d>=90?25:v.p>=120||v.d>=80?10:0);const b=S.info.h&&S.info.w?S.info.w/(S.info.h/100)**2:0;if(b>=25)sc-=10;if(danger)sc=Math.min(sc,30);
+const P=S.visits.slice(-6),line=P.map((x,i)=>`${10+i*56},${110-Math.min(x.s,300)/3}`).join(' '),diff=P.length>1?v.s-P.at(-2).s:null;
+out=`${danger?'<p style="color:var(--red)"><b>This reading is dangerous. Contact a doctor now or call 108.</b></p>':''}<div class="big">${v.s} <small>mg/dL</small></div><p>Latest blood pressure: ${v.p}/${v.d} mmHg</p><small>Recorded readings, not a diagnosis.</small><p>${diff==null?'Add another visit to compare.':`Fasting sugar is ${diff>0?'up '+diff:diff<0?'down '+-diff:'changed by 0'} mg/dL since the last visit.`}</p><svg viewBox="0 0 300 120"><polyline points="${line}" fill="none" stroke="#2563eb" stroke-width="3"/>${line.split(' ').map(c=>`<circle cx="${c.split(',')[0]}" cy="${c.split(',')[1]}" r="4" fill="#0f766e"/>`).join('')}</svg>${P.map(x=>`<div>${x.t}: sugar ${x.s}, BP ${x.p}/${x.d}</div>`).join('')}`}
+return `<label>Fasting sugar (mg/dL)<input id="s" type="number"></label><label>Upper BP<input id="p" type="number"></label><label>Lower BP<input id="d" type="number"></label><button class="go" onclick="addVisit()">Save visit</button>${out}`}
+function addMed(){const n=$('mn').value.trim(),t=$('mt').value;if(!n||!t){msg='Enter the medicine name and time.';return render()}S.meds.push({n,t});save();msg='';render()}
+function feel(x){S.feel.push(x);save();msg=x=='Worse'?'Please contact your doctor. Do not change the dose yourself. For severe symptoms call 108.':'Saved. Keep following your prescription.';render()}
+function summary(){return `Name: ${S.name}, age ${S.info.age}\nHealth issues: ${S.issue||'none'}\nConcern: ${S.chat.join(', ')||'none'}\nReadings: ${S.visits.map(v=>`${v.t} sugar ${v.s} BP ${v.p}/${v.d}`).join('; ')||'none'}\nMedicines: ${S.meds.map(m=>m.n+' '+m.t).join(', ')||'none'}\nFeeling lately: ${S.feel.slice(-3).join(', ')||'not recorded'}`}
+const views={
+profile:()=>`<div class="card"><h2>${esc(S.name)}</h2><p>Age ${S.info.age}, ${esc(S.info.sex)}</p><h3>Upload doctor’s prescriptions</h3><input type="file" multiple accept="image/*,.pdf" aria-label="Upload prescriptions" onchange="addFiles(this);render()"><small>This demo saves only the file name and upload time, not the file itself.</small></div><div class="card"><h3>Upload history</h3>${S.files.length?S.files.map((f,i)=>`<p>📄 ${esc(f.n)} <small>${esc(f.d)}</small> <button onclick="S.files.splice(${i},1);save();render()">Remove</button></p>`).reverse().join(''):'<p>No uploads yet.</p>'}</div>`,
+home:()=>`<div class="hero"><h1>Welcome, ${esc(S.name)}</h1>I’m your CareWatch at home, here to help you watch your health.</div><div class="grid" style="margin-bottom:14px">${[['Last sugar',S.visits.at(-1)?.s??'–'],['Visits saved',S.visits.length],['Medicine alerts',S.meds.length],['Files added',S.files.length]].map(x=>`<div class="card stat">${x[0]}<b>${x[1]}</b></div>`).join('')}</div><div class="grid">${[['chat','💬 AI health interview'],['doctor','📞 Doctor advice'],['files','📄 Upload prescriptions'],['health','📈 Health readings'],['order','🛒 Order medicines'],['meds','⏰ Medicine alerts']].map(t=>`<button class="tile" onclick="go('${t[0]}')">${t[1]}</button>`).join('')}</div>`,
+chat:()=>`<div class="card"><h2>Health interview</h2>${window.carewatchConnected?aiChat():chat()}</div>`,
+doctor:()=>`<div class="card"><h2>Request a doctor’s call</h2>${S.chat.length?'':'<p>Finish the health interview first.</p>'}<small>Sample doctors and numbers for the demo only.</small>${[['Dr. A. Sample','MBBS, MD General Medicine'],['Dr. B. Sample','MBBS, DM Endocrinology'],['Dr. C. Sample','MBBS, DM Cardiology']].map((d,i)=>`<p><b>${d[0]}</b><br>${d[1]}<br>Phone: 00000 0000${i+1}<br><button ${S.chat.length?'':'disabled'} onclick="msg='Demo request noted for ${d[0]}. No real call will be made.';render()">Request call</button></p>`).join('')}<h3>Summary for your doctor</h3><textarea rows="6" readonly>${esc(summary())}</textarea></div>`,
+files:()=>`<div class="card"><h2>Your prescriptions</h2><input type="file" multiple accept="image/*,.pdf" onchange="addFiles(this);render()"><small>This demo keeps only file names. It does not read the files.</small>${S.files.map(f=>`<p>📄 ${esc(f.n)} <small>${f.d}</small></p>`).join('')}</div>`,
+health:()=>`<div class="card"><h2>Health and visits</h2>${health()}</div>`,
+meds:()=>`<div class="card"><h2>Medicine alerts</h2><p><small>Copy the name and time from your prescription. Alerts appear only while this page is open.</small></p><input id="mn" placeholder="Medicine name"><input id="mt" type="time" aria-label="Time"><button class="go" onclick="addMed()">Add alert</button>${S.meds.map((m,i)=>`<p>⏰ ${m.t} ${esc(m.n)} <button onclick="S.meds.splice(${i},1);save();render()">Remove</button></p>`).join('')}<h3>How do you feel on your medicines?</h3><div class="row">${['Better','Same','Worse'].map(x=>`<button onclick="feel('${x}')">${x}</button>`).join('')}</div></div>`,
+order:()=>`<div class="card"><h2>Order medicines</h2>${S.files.length?`<input id="om" placeholder="Medicine names, as prescribed"><input id="ad" placeholder="Delivery address"><button class="go" onclick="msg=$('om').value&&$('ad').value?'Demo order placed. A real pharmacist would check your prescription first.':'Enter the medicines and address.';render()">Place demo order</button>`:`<p>Upload a prescription before ordering.</p><button class="go" onclick="go('files')">Upload prescription</button>`}</div>`};
+function render(){document.documentElement.classList.toggle('dark',S.dark);const L=looks[page],note=msg?`<p role="status"><b>${msg}</b></p>`:'';
+const deco=[...new Intl.Segmenter().segment(L[0])].map((e,i)=>`<span class="float" aria-hidden="true" style="${i%2?'right':'left'}:4%;${i<2?'top:8%':'bottom:8%'};opacity:.6">${e.segment}</span>`).join('');
+let h;if(page=='login')h=`<div class="card"><h1>CareWatch</h1><div class="row"><button onclick="auth(0)">Login</button><button onclick="auth(1)">Sign up</button></div>${note}<label>Email or phone number<input id="id"></label><label>Patient name<input id="nm"></label><button id="sub" class="go" onclick="login()">Sign in</button> <button onclick="msg='Google sign-in is not connected in this demo.';render()">Continue with Google</button><p><small>Demo only: no password or verification. Use made-up details.</small></p></div>`;
+else if(page=='info')h=`<div class="card"><h2>About you</h2>${note}<label>Age<input id="age" type="number"></label><label>Sex<select id="sex"><option>Female<option>Male<option>Other</select></label><label>Height (cm)<input id="h" type="number"></label><label>Weight (kg)<input id="w" type="number"></label><button class="go" onclick="saveInfo()">Continue</button></div>`;
+else if(page=='why')h=`<div class="card"><h2>How can we help?</h2><label>Why are you using this website?<select id="why"><option>Check my health<option>Track a condition<option>Manage medicines<option>Care for family</select></label><label>Do you have any health issues?<input id="issue" placeholder="Type them, or leave empty"></label><label>Do you have a doctor’s prescription?<select id="rx"><option>No<option>Yes</select></label><label>Upload here<input id="up" type="file" multiple></label><button class="go" onclick="why()">Go to Home</button></div>`;
+if(h){$('root').innerHTML=deco+`<div class="pad"><div class="mid">${h}<p class="quote">“${L[1]}”</p></div></div>`;return}
+const N=[['home','🏠 Home'],['chat','💬 AI interview'],['health','📈 Analysis'],['files','📄 Reports'],['meds','⏰ Alerts'],['doctor','📞 Doctors'],['order','🛒 Orders']];
+$('root').innerHTML=`<div class="top"><strong>🩺 CareWatch</strong><a class="sos" href="tel:108">Emergency 108</a><button aria-label="Switch theme" onclick="S.dark=!S.dark;save();render()">${S.dark?'☀️':'🌙'}</button></div><div class="app"><nav><div class="av">🩺</div><div class="who"><button onclick="go('profile')">👤 <b>${esc(S.name)}</b></button><button onclick="S=fresh();token='';window.carewatchConnected=false;family=[];q=0;save();go('login')">Sign out and clear</button></div>${N.map(n=>`<button class="${page==n[0]?'on':''}" onclick="go('${n[0]}')">${n[1]}</button>`).join('')}</nav><main><div class="navpill">${names[page]}</div>${note}${views[page]()}<p class="quote">“${L[1]}”</p></main></div>${page=='chat'?'':`<button class="fab" aria-label="Open AI interview" onclick="go('chat')">💬</button>`}`}
+let last='';setInterval(()=>{const t=new Date().toTimeString().slice(0,5),due=S.meds.filter(m=>m.t==t);if(due.length&&last!=t){last=t;const d=document.createElement('div');d.className='card';d.setAttribute('role','alert');d.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:9';d.innerHTML=`<b>⏰ Medicine time: ${due.map(m=>esc(m.n)).join(', ')}</b> <button onclick="this.parentNode.remove()">Close</button>`;document.body.append(d)}},5000);
+const base=render,tips=['Drink enough water today.','A short walk helps your heart.','Sleep is medicine for the mind.','Add colour to your plate.','Regular check-ups catch problems early.'];let shown='',tip=0;
+render=function(){const fresh=page!=shown;shown=page;$('root').className=fresh?'enter':'';base();document.querySelectorAll('.tile').forEach(b=>{const [icon,...w]=b.textContent.split(' ');b.innerHTML=`<i aria-hidden="true">${icon}</i>${w.join(' ')}`})};
+setInterval(()=>{tip=(tip+1)%tips.length;const el=document.querySelector('.quote');if(el)el.textContent='“'+tips[tip]+'”'},5000);
+const eyes=document.createElement('div'),ring=document.createElement('div');eyes.id='eyes';ring.id='ring';ring.setAttribute('aria-hidden','true');
+eyes.innerHTML='<button aria-label="Guide options"><span class="eye"><i></i></span><span class="eye"><i></i></span><b></b></button><div id="panel"></div>';document.body.append(eyes,ring);
+const names={profile:'My profile',login:'Hello!',info:'About you',why:'Your goal',home:'Home',chat:'AI interview',health:'Analysis',files:'Reports',meds:'Alerts',doctor:'Doctors',order:'Orders'};
+function guide(){const tipText=!S.info?'Sign up with made-up details to look around.':!S.visits.length?'Suggestion: add your first reading.':!S.meds.length?'Suggestion: set a medicine alert.':'Suggestion: check how your readings changed.';
+$('panel').innerHTML=`<p>${tipText}</p>`+(S.info?[['chat','Talk to AI'],['health','Add reading'],['meds','Medicine alert'],['doctor','See doctors']].map(o=>`<button onclick="go('${o[0]}');eyes.classList.remove('open')">${o[1]}</button>`).join(''):'')+'<button onclick="location.href=\'tel:108\'">Call 108</button>'}
+const openGuide=()=>{guide();eyes.classList.add('open')};
+eyes.addEventListener('pointerenter',e=>{if(e.pointerType=='mouse')openGuide()});eyes.addEventListener('pointerleave',e=>{if(e.pointerType=='mouse')eyes.classList.remove('open')});
+eyes.firstChild.onclick=e=>{if(e.pointerType!='mouse'&&eyes.classList.contains('open'))eyes.classList.remove('open');else openGuide()};
+addEventListener('pointermove',e=>{if(e.pointerType=='mouse'){ring.style.display='block';ring.style.transform=`translate(${e.clientX}px,${e.clientY}px)`}
+document.querySelectorAll('.eye').forEach(y=>{const r=y.getBoundingClientRect(),a=Math.atan2(e.clientY-r.top-14,e.clientX-r.left-14);y.firstChild.style.transform=`translate(${Math.cos(a)*7}px,${Math.sin(a)*7}px)`})});
+const styled=render;render=function(){styled();eyes.querySelector('b').textContent=names[page];const h=document.querySelector('.hero');if(h&&page=='home')h.innerHTML=`<p>Hello, ${esc(S.name)}. I’m your CareWatch at home.</p><h1>Small changes, noticed <em>early.</em></h1><button class="go" onclick="go('chat')">Talk to CareWatch</button> <button onclick="go('health')">See my analysis →</button>`};
+q=S.chat.length?(S.chat[1]=='Yes'?9:S.chat.length):0;render();
+</script><style>
+.app nav small{display:block;color:var(--mut);margin:8px 6px;white-space:nowrap}
+.app nav .sosn{color:#dc2626}
+.dash h1{font-size:clamp(34px,5vw,64px);margin:10px 0 4px}
+.big2,.row3{display:grid;gap:18px;margin-top:22px;grid-template-columns:1fr 1fr}
+.row3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.pc{display:block;border:0;border-radius:30px;padding:28px;text-align:left;color:#0b1b4a;background:radial-gradient(#0b1b4a1c 1.2px,transparent 1.3px) 0 0/22px 22px,var(--c);transition:transform .3s,box-shadow .3s,opacity .6s,translate .6s}
+.pc:hover{transform:translateY(-8px) scale(1.015);box-shadow:0 24px 40px -18px #0b1b4a66}
+.pc h2{color:#0b1b4a;font-size:28px;margin:10px 0}.pc .ic{font-size:44px;display:inline-block}.pc:hover .ic{animation:wig .6s}
+@keyframes wig{30%{transform:rotate(-14deg) scale(1.15)}65%{transform:rotate(10deg)}}
+.big2 .pc{min-height:340px}
+.hide{opacity:0;translate:0 40px}
+.drop{display:block;border:2px dashed #b7791f;border-radius:18px;padding:34px 12px;text-align:center;cursor:pointer;background:#ffffff66;margin:12px 0}
+.drop.over,.drop:hover{background:#fff}.drop input{position:absolute;opacity:0;width:1px;height:1px}.drop img{max-height:90px;max-width:100%;display:block;margin:8px auto}
+.drop b{font-size:34px;display:block;animation:bob 1.6s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-8px)}}
+.upc select,.upc input[type=text]{color:#0b1b4a;background:#fff;margin:0 8px 8px 0}
+.fab{position:fixed;right:22px;bottom:22px;width:64px;height:64px;border-radius:50%;background:var(--a);border:0;font-size:28px;z-index:8;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #2563eb88}100%{box-shadow:0 0 0 20px #2563eb00}}
+#ring{width:46px;height:46px;margin:-23px;border:3px solid var(--a);background:#fffd;box-shadow:0 0 18px #2563eb88;transition:transform .16s ease-out,width .2s,height .2s,margin .2s}
+#ring::before{content:"";position:absolute;inset:-9px;border-radius:50%;background:conic-gradient(#2563eb,#a855f7,#ec4899,#f59e0b,#2563eb);-webkit-mask:radial-gradient(farthest-side,#0000 calc(100% - 3px),#000 0);mask:radial-gradient(farthest-side,#0000 calc(100% - 3px),#000 0);animation:spin 2.5s linear infinite}
+#ring::after{content:"✦";position:absolute;top:-18px;right:-14px;color:#f59e0b;animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#ring span{position:absolute;top:13px;left:8px;width:9px;height:14px;border-radius:50%;background:#0b0b0e;animation:blink 4s infinite}#ring span+span{left:23px}
+@keyframes blink{95%{transform:scaleY(.1)}}
+#ring.hot{width:62px;height:62px;margin:-31px;background:#dbeafecc}#ring.hot span{top:21px;left:16px}#ring.hot span+span{left:31px}
+@media(max-width:760px){.big2{grid-template-columns:1fr}.app nav small{display:none}}
+@media(prefers-reduced-motion:reduce){#ring{display:none!important}}
+</style>
+<script>
+let picked=[];
+function pick(list){picked=[...list].filter(f=>/^image\/|pdf$/.test(f.type));const box=$('prev');box.textContent=picked.length?picked.map(f=>f.name).join(', '):'Only images or PDFs, please.';if(picked[0]&&picked[0].type.startsWith('image/')){const im=new Image();im.alt='';im.src=URL.createObjectURL(picked[0]);box.prepend(im)}}
+function saveUp(){if(!picked.length){msg='Choose a file first.'}else{const t=$('kind').value,n=$('note').value.trim();for(const f of picked)S.files.push({n:f.name+' · '+t+(n?' · '+n:''),d:new Date().toLocaleString()});msg='Saved '+picked.length+' file name(s) to your records.';picked=[];save()}render()}
+const card=(p,c,i,t,x)=>`<button class="pc" style="--c:${c}" onclick="go('${p}')"><span class="ic">${i}</span><h2>${t}</h2><span>${x}</span></button>`;
+views.home=()=>{picked=[];return `<div class="dash"><h1>Welcome, ${esc(S.name)}</h1><p>I’m your CareWatch at home.</p>${msg?`<p role="status"><b>${esc(msg)}</b></p>`:''}
+<div class="big2">${card('chat','#d3e2fb','💬','AI–human assistant','Tell me how you feel. I ask one question at a time.<br><br><b>Start talking →</b>')}
+<div class="pc upc" style="--c:#fdeeba"><h2>Upload your files</h2><span>Prescriptions and reports. This demo saves names only.</span>
+<label class="drop" ondragover="event.preventDefault();this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="event.preventDefault();this.classList.remove('over');pick(event.dataTransfer.files)"><b>🖼️</b>DROP IMAGE OR PDF, OR CLICK TO BROWSE<input type="file" multiple accept="image/*,.pdf" onchange="pick(this.files)"><div id="prev"></div></label>
+<select id="kind" aria-label="File type"><option>Prescription<option>Lab report<option>Other</select><input type="text" id="note" placeholder="Add a note (optional)"><br><button class="go" onclick="saveUp()">Save to records →</button></div></div>
+<div class="row3">${card('doctor','#fbe3c4','📞','Request a doctor’s call','Sample doctors')}${card('files','#e6dcfb','📄','Previous prescriptions',S.files.length+' saved')}${card('health','#d7f2e3','📈','Health readings','Sugar and BP')}${card('order','#fbd9de','🛒','Order medicines online','Demo order')}</div></div><button class="fab" aria-label="Open AI assistant" onclick="go('chat')">💬</button>`};
+const prior=render;
+render=function(){prior();const nav=document.querySelector('.app nav');if(!nav)return;
+const b=(p,t)=>`<button class="${page==p?'on':''}" onclick="go('${p}')">${t}</button>`;
+nav.querySelectorAll(':scope>button').forEach(x=>x.remove());
+nav.insertAdjacentHTML('beforeend','<small>Medical services</small>'+b('home','🏠 Home')+b('chat','🧠 AI consultation')+b('health','🧪 Test results')+b('meds','💊 Medications')+'<button class="sosn" onclick="location.href=\'tel:108\'">⚠️ Emergency</button><small>Health management</small>'+b('doctor','📅 Appointments')+b('files','📄 Health records')+b('order','🛒 Orders')+b('profile','⚙️ Settings'));
+if(page=='home'){document.querySelectorAll('.float').forEach(x=>x.remove());
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('hide');io.unobserve(e.target)}}));
+document.querySelectorAll('.pc').forEach((c,i)=>{c.classList.add('hide');c.style.transitionDelay='0s,0s,'+i*.08+'s,'+i*.08+'s';io.observe(c)})}};
+ring.innerHTML='<span></span><span></span>';
+addEventListener('pointerover',e=>ring.classList.toggle('hot',!!e.target.closest('button,a,label,select,input')));
+render();
+</script>
+<style>
+.scene{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.auth{min-height:100vh;display:grid;place-items:center;padding:74px 14px 24px}
+.auth .scene{background:linear-gradient(135deg,#1e3fd0,#3b6cf0 50%,#4327b8)}
+.scene i{position:absolute;display:block;border-radius:999px;box-shadow:inset 12px 12px 26px #fff6,inset -18px -18px 34px #0005,0 30px 50px #0004;animation:f 7s ease-in-out infinite alternate}
+.glass{width:min(980px,100%);display:grid;grid-template-columns:1.1fr 1fr;background:#ffffff1f;border:2px solid #ffffff55;border-radius:30px;backdrop-filter:blur(22px);color:#fff;overflow:hidden}
+.art{background:#ffffff33;border-radius:0 150px 150px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;text-align:center}
+.art svg{height:280px;max-width:320px;animation:f 4s ease-in-out infinite alternate}
+.form{padding:36px 48px;text-align:center}.glass h1{color:#fff}
+.tabs{display:flex;gap:10px;justify-content:center;margin-bottom:24px}
+.tabs button,.soc button{background:#ffffff30;border:0;color:#fff}.tabs button{padding:7px 28px}.tabs .on{background:#1f2650}
+.glass input{background:#ffffff2b;border:1px solid #ffffff40;color:#fff;padding:15px;margin:0 0 14px}.glass input::placeholder{color:#fff}
+.enterbtn{width:100%;background:#1f2650;border:0;color:#fff;padding:15px;border-radius:12px}
+.link{background:none;border:0;color:#fff;padding:0 0 10px;font-weight:400;display:block;margin-left:auto}
+.soc{display:flex;gap:16px;justify-content:center;margin-top:24px}.soc button{width:42px;height:42px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 16px}
+.chips button{background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:500;padding:10px 18px}
+.chips button.sel{background:var(--a);border-color:var(--a);color:#fff;font-weight:700}
+.upc .chips button{background:#fff;color:#0b1b4a}.upc .chips button.sel{background:#0b1b4a;color:#fff}
+.stage{min-height:100vh;display:grid;place-items:center;padding:74px 14px 24px}
+.stage .scene{background:linear-gradient(#cfeae6 0 68%,#b9a58c 68%);filter:blur(9px);inset:-30px}
+.veil{position:fixed;inset:0;z-index:-1;background:#0b1b4a55}
+.sheet{width:min(720px,100%);background:var(--card);border-radius:28px;padding:30px 34px;box-shadow:0 30px 70px -20px #000a}
+.meta{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.meta button{border:0;background:none;color:var(--mut)}
+.bar{height:7px;background:var(--line);border-radius:9px;margin:10px 0 24px}.bar i{display:block;height:100%;background:var(--a);border-radius:9px;transition:width .3s}
+.foot{display:flex;justify-content:space-between;margin-top:20px}.foot button{padding:12px 26px}button:disabled{opacity:.45;cursor:default}
+.fam{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0}
+.fam button{border-radius:22px;padding:24px;text-align:left;font-weight:500}.fam b{display:block;font-size:21px}.fam span{font-size:38px}.fam .sel{border:3px solid var(--a)}
+@media(max-width:760px){.glass{grid-template-columns:1fr}.art{display:none}.form,.sheet{padding:26px 20px}}
+</style>
+<script>
+const chips=(id,opts,val)=>`<div class="chips" role="group"><input type="hidden" id="${id}" value="${val||opts[0]}">${opts.map(o=>`<button type="button" class="${o==(val||opts[0])?'sel':''}" aria-pressed="${o==(val||opts[0])}" onclick="chip(this,'${id}')">${o}</button>`).join('')}</div>`;
+function chip(b,id){$(id).value=b.textContent;b.parentNode.querySelectorAll('button').forEach(x=>{x.classList.toggle('sel',x==b);x.setAttribute('aria-pressed',x==b)})}
+names.family='Your family';names.why='Health questions';
+let tab=0,famMode='',step=0,A={};
+function step_(p){S.step=p;save();go(p)}
+saveInfo=function(){const a=+$('age').value;if(!(a>0&&a<121)){msg='Enter an age from 1 to 120.';const v=[$('h').value,$('w').value];render();[$('h').value,$('w').value]=v;return}S.info={age:a,sex:$('sex').value,h:+$('h').value,w:+$('w').value};step_('family')};
+function setTab(t){const v=[$('nm').value,$('id').value,$('pw').value];tab=t;msg='';render();[$('nm').value,$('id').value,$('pw').value]=v}
+function enter(){const v=[$('nm').value,$('id').value,$('pw').value];const back=()=>{[$('nm').value,$('id').value,$('pw').value]=v};if(!v[2]){msg='Type any made-up password.';render();return back()}login();if(page=='login')back()}
+function note_(){return msg?`<p role="status"><b>${esc(msg)}</b></p>`:''}
+const blob=(c,x,y,w,h,r)=>`<i style="left:${x}%;top:${y}%;width:${w}px;height:${h}px;rotate:${r}deg;background:${c}"></i>`;
+const art=`<svg viewBox="0 0 300 260" role="img" aria-label="Heart with a pulse line"><path d="M150 225C30 150 40 45 100 40c28-2 44 16 50 32 6-16 22-34 50-32 60 5 70 110-50 185z" fill="#ff6b81"/><path d="M45 135h60l18-35 25 70 20-50 12 15h75" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><g fill="#ffd34d"><path d="M255 30l6 16 16 6-16 6-6 16-6-16-16-6 16-6z"/><path d="M32 195l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/></g></svg>`;
+function loginView(){return `<div class="auth"><div class="scene">${blob('#7c3aed',-6,8,360,110,35)}${blob('#2563eb',18,-8,130,330,-40)}${blob('#8b5cf6',78,62,150,380,45)}${blob('#60a5fa',84,14,150,150,30)}${blob('#6d28d9',4,72,400,120,-30)}${blob('#3b82f6',52,84,250,250,0)}</div>
+<div class="glass"><div class="art">${art}<p>Your health, looked after<br>a little every day with <b>CareWatch</b></p></div>
+<div class="form"><div class="tabs"><button class="${tab?'':'on'}" onclick="setTab(0)">Sign In</button><button class="${tab?'on':''}" onclick="setTab(1)">Sign Up</button></div><h1>${tab?'Sign Up':'Sign In'}</h1>${note_()}
+<form onsubmit="event.preventDefault();enter()"><input id="nm" placeholder="Patient name" aria-label="Patient name"><input id="id" placeholder="Email or phone number" aria-label="Email or phone number"><input id="pw" type="password" placeholder="Password" aria-label="Password" autocomplete="off">
+<button type="button" class="link" onclick="msg='This demo has no accounts. Type any made-up password.';setMsg()">Forgot password?</button><button class="enterbtn">Enter →</button></form>
+<div class="soc">${['G','f','𝕏','⌥'].map((x,i)=>`<button aria-label="${['Google','Facebook','X','GitHub'][i]}" onclick="msg='Social sign-in is not connected in this demo.';setMsg()">${x}</button>`).join('')}</div><p><small style="color:#fff">Demo only. Use made-up details. The password is not saved.</small></p></div></div></div>`}
+function setMsg(){const m=msg,v=[$('nm').value,$('id').value,$('pw').value];msg=m;render();[$('nm').value,$('id').value,$('pw').value]=v}
+function infoView(){return `<div class="stage"><div class="scene"></div><div class="veil"></div><div class="sheet"><h2>About you</h2>${note_()}<label>Age<input id="age" type="number"></label><div>Sex</div>${chips('sex',['Female','Male','Other'])}<label>Height (cm)<input id="h" type="number"></label><label>Weight (kg)<input id="w" type="number"></label><button class="go" onclick="saveInfo()">Continue →</button></div></div>`}
+function famPick(m){famMode=m;msg='';render()}
+function famSkip(){delete S.family;step=0;A={};step_('why')}
+function famSave(){const v=$('fam').value.trim();if(!v){msg=famMode=='create'?'Enter a family name.':'Enter the family code.';return render()}
+S.family=famMode=='create'?{name:v,code:'FAM-'+Math.random().toString(36).slice(2,8).toUpperCase()}:{code:v.toUpperCase()};step=0;A={};step_('why')}
+function famView(){const o=(m,i,t,x)=>`<button class="${m&&famMode==m?'sel':''}" onclick="${m?`famPick('${m}')`:'famSkip()'}"><span>${i}</span><b>${t}</b>${x}</button>`;
+return `<div class="stage"><div class="scene"></div><div class="veil"></div><div class="sheet"><h2>Care together</h2><p>Set up a family space, or skip for now.</p><div class="fam">${o('create','👨‍👩‍👧','Create a family','Start one and get a code')}${o('join','🤝','Join a family','Use a family code')}${o('','⏭️','Skip','Do this later')}</div>${note_()}${famMode?`<input id="fam" aria-label="Family" placeholder="${famMode=='create'?'Family name':'Family code'}"><button class="go" onclick="famSave()">${famMode=='create'?'Create':'Join'} and continue →</button>`:''}<p><small>Demo only: families are saved on this device and are not shared with other people.</small></p></div></div>`}
+const QS=[['why','Why are you using CareWatch?',['Check my health','Track a condition','Manage medicines','Care for family']],
+['prob','What health problem do you have?',['Diabetes','Blood pressure','Fever or cold','Stomach pain','Headache','No problem'],true],
+['danger','Right now, do you have chest pain, trouble breathing, fainting or confusion?',['No','Yes']],
+['long','How long has this been going on?',['A few days','Weeks','Months or more','Not applicable']],
+['rx','Do you have a doctor’s prescription?',['Yes','No']]];
+function pickA(i){const [k,,o,multi]=QS[step],v=o[i];if(multi){let a=A[k]||[];a=a.includes(v)?a.filter(x=>x!=v):v=='No problem'?[v]:[...a.filter(x=>x!='No problem'),v];A[k]=a}else A[k]=v;render()}
+function move(d){if(d>0&&step==QS.length-1)return finish();step+=d;render()}
+function finish(){const list=[...(A.prob||[]).filter(x=>x!='No problem'),(A.other||'').trim()].filter(Boolean);S.why=A.why||'';S.issue=list.join(', ')+(list.length&&A.long&&A.long!='Not applicable'?' ('+A.long.toLowerCase()+')':'');S.rx=A.rx||'';delete S.step;save();go('home')}
+const done=()=>{const k=QS[step][0];return k=='prob'?!!((A.prob||[]).length||(A.other||'').trim()):!!A[k]};
+function whyView(){const [k,t,o,multi]=QS[step];return `<div class="stage"><div class="scene">${blob('#fff',8,10,260,330,0)}${blob('#7fc4ba',70,18,240,170,0)}${blob('#3f9b6b',84,48,130,250,20)}${blob('#8a6a4f',-4,66,520,110,0)}${blob('#f4c16d',62,70,120,120,0)}</div><div class="veil"></div>
+<div class="sheet"><div class="meta"><span>How can we help? · Question ${step+1} of ${QS.length}</span><button onclick="finish()">Skip</button></div><div class="bar"><i style="width:${(step+1)/QS.length*100}%"></i></div>
+<h2>${t}</h2><small>${multi?'Choose all that apply.':'Choose one.'}</small><div class="chips">${o.map((x,i)=>{const on=multi?(A[k]||[]).includes(x):A[k]==x;return `<button class="${on?'sel':''}" aria-pressed="${on}" onclick="pickA(${i})">${x}</button>`}).join('')}</div>
+${k=='prob'?`<input aria-label="Other problem" placeholder="Something else? Type it here" value="${esc(A.other||'')}" oninput="A.other=this.value;$('next').disabled=!done()">`:''}
+${A.danger=='Yes'?'<p role="alert" style="color:var(--red)"><b>This may be an emergency. Call 108 or go to the nearest hospital now.</b></p><p><a class="sos" href="tel:108">Call 108</a></p>':''}
+<div class="foot"><button onclick="move(-1)" ${step?'':'disabled'}>Back</button><button id="next" class="go" onclick="move(1)" ${done()?'':'disabled'}>${step==QS.length-1?'Finish':'Next'}</button></div></div></div>`}
+const oldProfile=views.profile;
+views.profile=()=>oldProfile()+`<div class="card"><h3>Family</h3><p>${S.family?esc(S.family.name||'Joined family')+' · code '+esc(S.family.code):'Not set up.'}</p></div>`;
+const own={login:loginView,info:infoView,family:famView,why:whyView},older=render;
+render=function(){if(own[page]){document.documentElement.classList.toggle('dark',S.dark);$('root').className='';shown=page;$('root').innerHTML=own[page]();eyes.querySelector('b').textContent=names[page];return}
+older();const k=$('kind');if(k&&k.tagName=='SELECT')k.outerHTML=chips('kind',['Prescription','Lab report','Other'])};
+if(S.step&&S.info)page=S.step;
+render();
+</script>
+<script>
+const API=''; let token=''; let demo=false;
+async function api(path,method='GET',data){const r=await fetch(API+path,{method,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},...(data?{body:JSON.stringify(data)}:{})});const j=await r.json();if(!r.ok)throw Error(typeof j.detail==='string'?j.detail:'Check your input');return j}
+const originalLogin=loginView;loginView=function(){return originalLogin().replace('Demo only. Use made-up details. The password is not saved.','Use fictional health details for this prototype.').replace('Email or phone number','Email address').replace('This demo has no accounts. Type any made-up password.','Password reset is not implemented.').replace('</form>','</form><button type="button" onclick="demoStart()">Explore offline demo →</button>')};own.login=loginView;
+function demoStart(){demo=true;S=fresh();S.name='Demo User';S.user='demo@example.com';S.info={age:25,sex:'Other',h:170,w:65};go('home')}
+enter=async function(){const n=$('nm').value.trim(),email=$('id').value.trim(),password=$('pw').value;try{if(tab)await api('/register','POST',{full_name:n,email,password});const j=await api('/login','POST',{email,password});token=j.access_token;window.carewatchConnected=!!token;demo=false;S=fresh();S.user=email;S.name=j.full_name||n;go('info')}catch(e){msg='Sign in failed: '+e.message;render();$('nm').value=n;$('id').value=email}};
+let family=[];async function loadFamily(){try{family=(await api('/family-members')).family_members;render()}catch(e){msg=e.message;render()}}
+async function addFamily(){try{await api('/family-members','POST',{full_name:$('fn').value,relationship:$('fr').value,date_of_birth:null,blood_group:null,medical_conditions:null});await loadFamily()}catch(e){msg=e.message;render()}}
+const profileBase=views.profile;views.profile=()=>profileBase()+`<div class="card"><h2>Family members · backend</h2>${token?`<input id="fn" placeholder="Family member name"><input id="fr" placeholder="Relationship"><button class="go" onclick="addFamily()">Add member</button> <button onclick="loadFamily()">Refresh list</button>${family.map(f=>`<p>${esc(f.full_name)} · ${esc(f.relationship)}</p>`).join('')}`:'<p>Sign in through the backend to manage family members.</p>'}</div>`;
+let voiceStatus='Ready for a check-in.';function speak(t){if('speechSynthesis' in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t))}}function voiceAsk(){voiceStatus='How are you feeling today?';speak(voiceStatus);render()}function listenVoice(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){voiceStatus='Speech recognition unavailable. Use the text box.';render();return}const r=new R();r.lang='en-IN';r.onresult=e=>{ $('voiceText').value=e.results[0][0].transcript;voiceCheck()};r.onerror=()=>{voiceStatus='Microphone unavailable. Use the text box.';render()};r.start()}
+function voiceCheck(){const t=$('voiceText').value.trim();if(!t)return;voiceStatus=/chest pain|trouble breathing|cannot breathe|faint|severe bleeding/i.test(t)?'Possible emergency. Call 108 or 112 now. Simulated family alert prepared; no message sent.':'Check-in recorded. Voice cannot confirm your safety. Contact a clinician if you feel unwell. No message sent.';speak(voiceStatus);render()}
+looks.monitor=['🩺','Voice check-in is a prototype.'];names.monitor='Voice monitoring';views.monitor=()=>`<div class="card"><h2>Voice monitoring</h2><p>Prototype check-in, not continuous monitoring or emergency detection.</p><button class="go" onclick="voiceAsk()">Start voice check-in</button> <button onclick="listenVoice()">Use microphone</button><textarea id="voiceText" placeholder="Or type how you feel"></textarea><button onclick="voiceCheck()">Submit response</button><p role="status">${esc(voiceStatus)}</p></div>`;
+const finalRender=render;render=function(){finalRender();const nav=document.querySelector('nav');if(nav)nav.insertAdjacentHTML('beforeend','<button onclick="go(&quot;monitor&quot;)">🎙 Voice monitoring</button>');if(page==='home'){const d=document.querySelector('.dash');if(d)d.insertAdjacentHTML('afterbegin','<div class="card"><b>CAREWATCH · Intelligent Care. Anytime. Anywhere.</b><p>Educational prototype · '+(token?'Backend account connected':'Offline demo')+'</p><button class="go" onclick="go(&quot;monitor&quot;)">Start voice monitoring →</button></div>')}};render();
+</script></body></html>
