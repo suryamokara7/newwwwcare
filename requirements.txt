@@ -1,0 +1,7 @@
+fastapi
+pydantic[email]
+python-dotenv
+pyjwt
+pwdlib[argon2]
+sqlalchemy
+uvicorn

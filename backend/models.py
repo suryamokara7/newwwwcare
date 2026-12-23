@@ -26,7 +26,6 @@ class User(Base):
         nullable=False
     )
 
-    from sqlalchemy import ForeignKey, Date
 
 class FamilyMember(Base):
     __tablename__ = "family_members"

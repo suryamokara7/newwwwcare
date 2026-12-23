@@ -13,19 +13,23 @@ from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 from pwdlib import PasswordHash
 
-from backend.database import Base, engine, get_db
-from backend.models import User, FamilyMember
-
-
-# Load environment settings
+# Load environment settings before importing database
 load_dotenv(Path(__file__).resolve().parent / ".env")
 
-SECRET_KEY = os.getenv("JWT_SECRET_KEY")
-ALGORITHM = "HS256"
-EXPIRE_MINUTES = int(os.getenv("JWT_EXPIRE_MINUTES", "60"))
+from backend.database import Base, engine, get_db
+from backend.models import User, FamilyMember
+from backend.voice_service import analyze_voice
+
+SECRET_KEY = os.getenv("JWT_SECRET_KEY", "").strip()
+ALGORITHM = os.getenv("JWT_ALGORITHM", "HS256").strip() or "HS256"
+EXPIRE_MINUTES = int(os.getenv("JWT_EXPIRE_MINUTES", "60").strip() or "60")
 
 if not SECRET_KEY or len(SECRET_KEY) < 32:
-    raise RuntimeError("JWT secret key is missing or invalid")
+    raise RuntimeError(
+        "JWT_SECRET_KEY environment variable is missing or shorter than 32 characters"
+    )
+
+FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
 
 
 # Database setup
@@ -114,8 +118,7 @@ def get_current_user(
 # Homepage
 @app.get("/")
 def home():
-    frontend_file = Path(__file__).resolve().parent.parent / "frontend" / "carewatch.html"
-    return FileResponse(frontend_file)
+    return FileResponse(FRONTEND_DIR / "carewatch.html")
 
 
 # Health check
@@ -323,43 +326,6 @@ def update_family_member(
         "medical_conditions": member.medical_conditions
     }
 
-@app.put("/family-members/{member_id}")
-def update_family_member(
-    member_id: int,
-    request: FamilyMemberRequest,
-    user: User = Depends(get_current_user),
-    db: Session = Depends(get_db)
-):
-    member = db.query(FamilyMember).filter(
-        FamilyMember.id == member_id,
-        FamilyMember.user_id == user.id
-    ).first()
-
-    if not member:
-        raise HTTPException(
-            status_code=404,
-            detail="Family member not found"
-        )
-
-    member.full_name = request.full_name
-    member.relationship = request.relationship
-    member.date_of_birth = request.date_of_birth
-    member.blood_group = request.blood_group
-    member.medical_conditions = request.medical_conditions
-
-    db.commit()
-    db.refresh(member)
-
-    return {
-        "message": "Family member updated successfully!",
-        "member_id": member.id,
-        "full_name": member.full_name,
-        "relationship": member.relationship,
-        "date_of_birth": member.date_of_birth,
-        "blood_group": member.blood_group,
-        "medical_conditions": member.medical_conditions
-    }
-
 @app.delete("/family-members/{member_id}")
 def delete_family_member(
     member_id: int,
@@ -386,11 +352,6 @@ def delete_family_member(
     }
 
 # CareWatch Frontend Connection
-
-from fastapi.responses import FileResponse
-from pathlib import Path
-
-FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
 
 @app.get("/carewatch")
 def carewatch_frontend():
@@ -622,9 +583,6 @@ def ai_consultation(
     return health_assistant(request.message)
 
 # CareWatch Voice Monitoring API
-
-from backend.voice_service import analyze_voice
-
 
 class VoiceMonitoringRequest(BaseModel):
     transcript: str = Field(min_length=1, max_length=5000)

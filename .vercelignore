@@ -1,0 +1,10 @@
+.git
+.vscode
+backend/venv
+backend/__pycache__
+backend/.env
+backend/carewatch.db
+backend/carewatch.db-*
+frontend/carewatch_backup.html
+__pycache__
+*.pyc
